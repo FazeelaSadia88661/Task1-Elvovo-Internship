@@ -1,0 +1,173 @@
+/* Reset default styles for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles with modern typography */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #2c3e50 0%, #FFFDD0 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease-in-out;
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsed sidebar state */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* Logo placeholder styling */
+.logo-placeholder {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-placeholder img {
+    max-width: 100%;
+    height: 60%;
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    object-fit: cover; 
+}
+
+.sidebar.collapsed .logo-placeholder img {
+    transform: scale(0.8);
+}
+
+/* Navigation links styling */
+.nav-links {
+    flex-grow: 1;
+    padding: 20px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: #072655;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    width: 24px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.nav-item span {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+.sidebar.collapsed .nav-item span {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+.nav-item:hover {
+    background: #d84712;
+    color: #fff;
+}
+
+.nav-item:hover i {
+    transform: scale(1.1);
+}
+
+/* Toggle button styling */
+.toggle-btn {
+    position: absolute;
+    right: -15px;
+    top: 20px;
+    background: #072655;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease, transform 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background: #d84712;
+    transform: scale(1.1);
+}
+
+.sidebar.collapsed .toggle-btn i {
+    transform: rotate(180deg);
+}
+
+/* Main content area */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    margin-left: 250px;
+    transition: margin-left 0.3s ease-in-out;
+    background: linear-gradient(145deg, #FFFDD0 20% ,#072655 200% ), url(http://www.transparenttextures.com/patterns/asfalt-light.png); 
+    background-blend-mode: overlay;
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: 70px;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar.expanded {
+        width: 250px;
+    }
+
+    .nav-item span {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+    }
+
+    .sidebar.expanded .nav-item span {
+        opacity: 1;
+        width: auto;
+    }
+
+    .main-content {
+        margin-left: 70px;
+    }
+
+    .sidebar.expanded + .main-content {
+        margin-left: 250px;
+    }
+}
